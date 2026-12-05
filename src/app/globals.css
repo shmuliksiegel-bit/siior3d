@@ -1166,3 +1166,21 @@ main {
     transition: none !important;
   }
 }
+
+/* Accessibility menu choices (src/components/accessibility-menu.tsx):
+   each setting is a data attribute on <html>. */
+html[data-large-text="true"] { font-size: 118%; }
+html[data-large-text="true"] body { font-size: 1rem; } /* body is 16px; follow the enlarged root instead */
+html[data-contrast="true"] { filter: contrast(1.22); }
+html[data-contrast="true"] body { --muted: #2a3442; }
+html[data-underline="true"] a { text-decoration: underline !important; text-underline-offset: 3px; }
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+html[data-dyslexic="true"] body,
+html[data-dyslexic="true"] body * { font-family: Verdana, Arial, sans-serif !important; }
+html[data-line-spacing="true"] body { line-height: 1.9; }
+html[data-letter-spacing="true"] body { letter-spacing: .055em; word-spacing: .08em; }
+html[data-bold-text="true"] body { font-weight: 600; }
+.siior-reading-guide { position: fixed; left: 0; top: calc(var(--reader-y, 50vh) + 16px); z-index: 9998; width: 100vw; height: 3px; background: var(--gold); pointer-events: none; }
+.siior-reading-mask { position: fixed; inset: 0; z-index: 9997; pointer-events: none; width: 100vw; background: linear-gradient(to bottom, rgba(7,27,50,.58) 0, rgba(7,27,50,.58) calc(var(--reader-y, 50vh) - 48px), transparent calc(var(--reader-y, 50vh) - 48px), transparent calc(var(--reader-y, 50vh) + 48px), rgba(7,27,50,.58) calc(var(--reader-y, 50vh) + 48px)); }

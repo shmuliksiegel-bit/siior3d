@@ -3,6 +3,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { CookieConsent } from "@/components/cookie-consent";
+import { AccessibilityMenu } from "@/components/accessibility-menu";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://siior3d.com";
 
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main-content">{children}</main>
         <SiteFooter />
         <CookieConsent />
+        <AccessibilityMenu />
       </body>
     </html>
   );
